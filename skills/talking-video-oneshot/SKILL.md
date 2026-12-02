@@ -27,6 +27,8 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 固定默认：1920×1080、30fps、60–80 秒、不做 BGM（只交人声 + 音效，音乐用户自己加）、字幕胶囊、浅色或暗色按主题定、成片 −16 LUFS、封面横竖各一对、一句话文案。
 
 ## 1. 流水线（自动推进）
+**出镜口播片的打磨顺序照 `references/xiaolin-polish-process.md` 七遍走（逐句视觉脚本 → 主题包与版式 → 按词粗剪 → 图形按词长出 → 字体 → 背景 → 逐帧 A/B 终审），每遍有验收，不过不进下一遍。** 下表是技术流水线，两者对应：S1 后做第 1 遍，S6.6 前做第 2 遍，S7 内依次做第 3–6 遍，S9 前做第 7 遍。
+
 | 步 | 做什么 | 谁 | 产物 / 验收 |
 |---|---|---|---|
 | S1 稿子 | 压成 8–12 句口播：每句 ≤20 字、一句一个意思、数字单独成句；去 AI 味（短句、口语、少排比）；核对事实；字数 ≈ 时长×4.8 | Claude | `script_lines.json`；事实有疑问才打扰用户 |
@@ -55,6 +57,7 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 - 渲染产物时间戳晚于最后一次改动；日志无失败段
 - 非主播时长里真实素材约一半、设计图形 30–50%，图形全部压在真实画面上（逐镜头标注后算）；没有纯色底、黑网格底镜头
 - 按 xiaolin-visual-spec §9 检查表逐条打勾（一个容器、主色统一、英文小字、章节徽章、重音 3–6 次）
+- xiaolin-polish-process 第 7 遍：3 段逐帧 A/B 对比图 + 七项打分表，无 0 分项
 
 ## 4. 铁律（踩过的）
 1. **不猜原因**：渲染卡住先看文件修改时间 vs 当前时间、读完整日志，再下结论。
@@ -68,6 +71,6 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 
 ## 5. 相关
 - 备料（数字人 / 声音 / 积木 / 固定框架）：`../video-asset-prep/SKILL.md`
-- 本 skill 的细节在 `references/`：开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-visual-spec 正向视觉规范**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
+- 本 skill 的细节在 `references/`：开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-visual-spec 正向视觉规范**、**xiaolin-polish-process 七遍打磨与验收**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
 - `references/legacy-combo-style-SKILL.md` 是拆分前的旧总览，仅供查阅，其中文件路径以现在的目录为准。
 - 脚本：`scripts/`、`../../pipeline-scripts/`；完整方法论：`../../方法论-制作篇.md`
