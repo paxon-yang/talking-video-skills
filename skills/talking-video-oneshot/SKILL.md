@@ -8,7 +8,7 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 目标：用户只说需求，Claude 自己把稿子、字幕、动效、音效、渲染、自检、封面、文案做完，交一个成片。**不要每步都问**，不要让用户确认可以自己决定的事。
 
 ## 口播片的默认风格（必读，不用问用户）
-**证据型口播（参考博主A × 博主B 那一路）：主播讲道理，真实素材当证据。** 画面主体是录屏、官网和产品界面、评论和新闻截图、成品片段，加上**压在真实画面上的设计图形**（玻璃板、常驻数字卡、斜放数据图、流程图、卡槽、时间轴），图形可占非主播时长 30–50%；**每句话该出什么画面照 `references/xiaolin-shot-design.md`（文案到镜头设计法：先搭 3–5 块板，再让每句话在板上改一个东西）；正向标准见 `references/xiaolin-visual-spec.md`（小Lin 逐帧拆解），做分镜前必读**：图形只压在压暗实拍／照片／国旗／主播上、同一话题只用一个容器、全片一个主色、章节徽章常驻。只有卡片环绕、满屏飞卡这种纯炫技动效每片 ≤1 处。素材从哪来、怎么拿、怎么上画面见 `references/material-sourcing.md`，开工前必读；画面选型照 `references/visual-mapping.md`。
+**证据型口播（参考博主A × 博主B 那一路）：主播讲道理，真实素材当证据。** 画面主体是录屏、官网和产品界面、评论和新闻截图、成品片段，加上**压在真实画面上的设计图形**（玻璃板、常驻数字卡、斜放数据图、流程图、卡槽、时间轴），图形可占非主播时长 30–50%；**每句话该出什么画面照 `references/xiaolin-shot-design.md`（文案到镜头设计法：先搭 3–5 块板，再让每句话在板上改一个东西）；正向标准见 `references/xiaolin-visual-spec.md`（小Lin 逐帧拆解），做分镜前必读**；**稿子怎么写（钩子三件事、一问一答骨架、口语句子规则、字幕断句）、实拍按什么顺序找、进度板/术语标签/对比板/卡通角色怎么跨整片来回用，见 `references/xiaolin-script-and-boards.md`，写稿和搭板前必读**：图形只压在压暗实拍／照片／国旗／主播上、同一话题只用一个容器、全片一个主色、章节徽章常驻。只有卡片环绕、满屏飞卡这种纯炫技动效每片 ≤1 处。素材从哪来、怎么拿、怎么上画面见 `references/material-sourcing.md`，开工前必读；画面选型照 `references/visual-mapping.md`。
 **竖屏（1080×1920）默认用小Lin版式**：上面画面、下面大黑带放字幕，两者之间放「分割线名牌」（金线 + 深色玻璃胶囊里写作者名，常驻全片），规格见 `references/packaging.md` §5.12，积木 `NamePlate`。时长按 1 分钟写，最长 1 分半（video-asset-prep principles §33）。
 用户点名要「宣传片 / 纯动效」时才换成卡片动效路线（`references/promo-and-hosted-pipeline.md`）。
 
@@ -71,6 +71,6 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 
 ## 5. 相关
 - 备料（数字人 / 声音 / 积木 / 固定框架）：`../video-asset-prep/SKILL.md`
-- 本 skill 的细节在 `references/`：开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-shot-design 文案到镜头设计法**、**xiaolin-visual-spec 正向视觉规范**、**xiaolin-polish-process 七遍打磨与验收**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
+- 本 skill 的细节在 `references/`：开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-shot-design 文案到镜头设计法**、**xiaolin-visual-spec 正向视觉规范**、**xiaolin-polish-process 七遍打磨与验收**、**xiaolin-script-and-boards 文案规律、素材源顺序与板贯穿整片**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
 - `references/legacy-combo-style-SKILL.md` 是拆分前的旧总览，仅供查阅，其中文件路径以现在的目录为准。
 - 脚本：`scripts/`、`../../pipeline-scripts/`；完整方法论：`../../方法论-制作篇.md`

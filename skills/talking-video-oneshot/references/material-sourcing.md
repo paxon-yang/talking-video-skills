@@ -42,6 +42,8 @@
 | B-roll（开源站） | production-playbook S5；云端网络常拦 Pexels/Pixabay/Unsplash，被拦就经用户 Mac 的 Remote Control 下载后推私有仓库 tmp 分支取回 | 每条记 LICENSES.md |
 | 官方图标 | `@lobehub/icons-static-svg`（npm），没有的去官网取 SVG/PNG | 低清 PNG 只能小尺寸用 |
 
+**2026-12-03 起实拍按 `xiaolin-script-and-boards.md` §2 的顺序找**（具体名词先找真的：截官网新闻 → 真照片 → Internet Archive / NASA；过程氛围用运动镜头空镜：Pexels/Pixabay → Mixkit；最后生图，视频生成要先报价）。云端现在能直接下 Mixkit、Archive、NASA，paxon 的 Mac 已不再用于中转。
+
 素材统一放 `public/projects/<片名>/src/`，在选型单里登记文件名、来源网址、截取日期。
 
 ## 5. 素材怎么上画面（不许「贴上去就完」）
