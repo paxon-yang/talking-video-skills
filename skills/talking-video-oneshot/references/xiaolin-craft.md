@@ -168,4 +168,6 @@ python3 tools/film_check.py 成片.mp4                           # combo-remotio
 | 原帧数值、字体、章节标题、叠加融合、每类镜头怎么动 | `xiaolin-visual-spec.md`（§1 节奏、§5.5 字体、§8.5 丝滑、§13 版式数值、§15–16 标题、§17 叠加、§18 动法） |
 | 七遍打磨 | `xiaolin-polish-process.md` |
 | 十维度检查表 | `xiaolin-film-checklist.md` |
+| 这句话用哪种表达方式演、要什么素材 | `xiaolin-expressions.md`（9 类 78 条，S6.4 用） |
+| 素材怎么生成（可灵 / Qwen 提示词、价钱、抠像） | `gen-recipes.md` |
 | 组件选型 | combo-remotion `BLOCK_PICKER.md` |

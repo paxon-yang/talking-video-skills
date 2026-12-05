@@ -37,8 +37,9 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 | S4 数字人（出镜版必做，Claude 来做）| 浏览器驱动 HeyGen（已登录的 Chrome；云端会话经用户 Mac 的 Remote Control）：音频驱动、用形象自带背景、1080p、关水印和自带字幕 → 下载 → 25fps 转 30fps。**不要让用户去生成**；身份验证、付款、积分不足才找用户 | Claude | `host.mp4` |
 | S5 主播层 | **不抠像、不换背景**，直接用 HeyGen 自带背景；素材段主播缩成圆形／圆角小窗陪讲或让到侧边；主播满屏单次 1.5–3 s、占全片 25–35%，非满屏单段中位 4–7 s、最长 15 s（xiaolin-visual-spec §1–2）；口型提前 2–3 帧 | Claude | 主播层 |
 | S6 镜头表 | 全部镜头时间从词级对齐表推出（句首 −6 帧为切点），不手填帧号 | Claude | `timeline.ts` 单一事实来源 |
+| **S6.4 表达方式** | 逐句给「这句在干什么」归类（开场换话题 / 交代地点 / 点名 / 数字 / 比较 / 列举 / 引用 / 因果 / 笑点），到 `references/xiaolin-expressions.md` 对应类里挑表达方式，读「怎么演」和「亮点」（亮点必须保住）；表达方式要的素材按 `references/gen-recipes.md` 的 R 号生成（花钱先报价给用户），**亮点要的素材没有就先生成，不许拿手边素材凑**。选型单写四列：这句话 → 表达方式条目号 → 素材（配方号 / 来源）→ 积木。同一种表达方式一支片 ≤2 次，「演」的（拟人、笑点、追光）60 秒片 ≤2 处 | Claude | 选型单「表达方式」「素材」两列；需要生成的素材已报价 |
 | S6.5 素材 | 选型单每行填「素材来源」，按 material-sourcing.md 优先级去截图、录屏、取官方图标；云端访问不到的站点经用户 Mac 的 Remote Control 用已登录 Chrome 截 | Claude | `src/` 素材 + 来源登记；真实素材约占非主播时长一半，其余是压在真实画面上的图形 |
-| S6.6 积木选型 | 镜头表每一行先写「这句的意图」（钩子 / 新词 / 证据 / 数字 / 列举 / 时间推进 / 转场 / 底），再到积木库 `BLOCK_PICKER.md` 按意图查首选 / 备选，填进选型单：意图 → 积木 → 为什么；表里有合适的却要自己画，必须写为什么不用。整片对一遍片型默认组合和每种动效的上限（纯炫技卡片动效 ≤1、满屏大字 ≤2、punch ≤2 次 / 分；小Lin 式数据图形不限次） | Claude | 选型单「积木」列无空行；自画镜头都有理由 |
+| S6.6 积木选型 | 按 S6.4 定好的表达方式取积木；镜头表每一行先写「这句的意图」（钩子 / 新词 / 证据 / 数字 / 列举 / 时间推进 / 转场 / 底），再到积木库 `BLOCK_PICKER.md` 按意图查首选 / 备选，填进选型单：意图 → 积木 → 为什么；表里有合适的却要自己画，必须写为什么不用。整片对一遍片型默认组合和每种动效的上限（纯炫技卡片动效 ≤1、满屏大字 ≤2、punch ≤2 次 / 分；小Lin 式数据图形不限次） | Claude | 选型单「积木」列无空行；自画镜头都有理由 |
 | **S6.7 渲染前闸门（硬性，每支片都过）** | 渲染整片之前先交用户两样东西，他点头才渲。① **逐镜规范对照表**：每一镜一行，写时间、镜头类型、观众看到什么、**用的是哪份规范的哪一条**（xiaolin-shot-design §几、决策规则 A–F、BLOCK_PICKER 哪一格、visual-spec §几）。写不出依据的镜头就是在凭感觉凑，要回去按规范重新设计，不许交。② **每镜一张分镜静帧**（全部用已校准组件搭出来，不是示意图），另附 3–4 张和她同类镜头的并排图。用户按镜号提意见，只改被点名的镜头，改完重出静帧再交，直到他说行。镜头表里把依据写成字段（例 `rule`），对照表从代码导出，保证表和片子是同一份 | Claude 出、用户认 | 对照表 + 分镜静帧 + 并排图；**没过这道闸不许渲染整片** |
 | S7 动效 | 每句一个镜头、一台相机、一个焦点；所有打字都用打字机动效并登记 `typing.ts`；音效按 `references/sfx-guide.md` 的「场景 → 音效」对照表选：先写画面事件，再查表用首选，选型单每个音效一行（时间 / 画面事件 / 音效 / 为什么）；表里没有的事件，先库、再 Freesound CC0、最后才合成 | Claude | 见 ae-motion-craft；音效平均 ≤ 1 个 / 2 秒，重音 2–4 次，每个音效都对得上一个画面动作 |
 | S8 渲染 | 分段 + 看门狗：5 分钟无新帧即杀进程重试 ≤3 次；每段起止时间写日志 | Claude | 分段 mp4 → 拼接 → 混音 |
@@ -74,6 +75,6 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 
 ## 5. 相关
 - 备料（数字人 / 声音 / 积木 / 固定框架）：`../video-asset-prep/SKILL.md`
-- 本 skill 的细节在 `references/`：开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-shot-design 文案到镜头设计法**、**xiaolin-visual-spec 正向视觉规范**、**xiaolin-polish-process 七遍打磨与验收**、**xiaolin-script-and-boards 文案规律、素材源顺序与板贯穿整片**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
+- 本 skill 的细节在 `references/`：开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-expressions 表达方式手册：这句话怎么演、要什么素材**、**gen-recipes 素材生成配方（可灵 / Qwen 提示词、价钱、抠像）**、**xiaolin-shot-design 文案到镜头设计法**、**xiaolin-visual-spec 正向视觉规范**、**xiaolin-polish-process 七遍打磨与验收**、**xiaolin-script-and-boards 文案规律、素材源顺序与板贯穿整片**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
 - `references/legacy-combo-style-SKILL.md` 是拆分前的旧总览，仅供查阅，其中文件路径以现在的目录为准。
 - 脚本：`scripts/`、`../../pipeline-scripts/`；完整方法论：`../../方法论-制作篇.md`
