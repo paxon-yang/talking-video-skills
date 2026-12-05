@@ -8,7 +8,7 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 目标：用户只说需求，Claude 自己把稿子、字幕、动效、音效、渲染、自检、封面、文案做完，交一个成片。**不要每步都问**，不要让用户确认可以自己决定的事。
 
 ## 口播片的默认风格（必读，不用问用户）
-**证据型口播（参考博主A × 博主B 那一路）：主播讲道理，真实素材当证据。** 画面主体是录屏、官网和产品界面、评论和新闻截图、成品片段，加上**压在真实画面上的设计图形**（玻璃板、常驻数字卡、斜放数据图、流程图、卡槽、时间轴），图形可占非主播时长 30–50%；**每句话该出什么画面照 `references/xiaolin-shot-design.md`（文案到镜头设计法：先搭 3–5 块板，再让每句话在板上改一个东西）；正向标准见 `references/xiaolin-visual-spec.md`（小Lin 逐帧拆解），做分镜前必读**：图形只压在压暗实拍／照片／国旗／主播上、同一话题只用一个容器、全片一个主色、章节徽章常驻。只有卡片环绕、满屏飞卡这种纯炫技动效每片 ≤1 处。素材从哪来、怎么拿、怎么上画面见 `references/material-sourcing.md`，开工前必读；画面选型照 `references/visual-mapping.md`。
+**证据型口播（参考博主A × 博主B 那一路）：主播讲道理，真实素材当证据。** 画面主体是录屏、官网和产品界面、评论和新闻截图、成品片段，加上**压在真实画面上的设计图形**（玻璃板、常驻数字卡、斜放数据图、流程图、卡槽、时间轴），图形可占非主播时长 30–50%；**每句话该出什么画面照 `references/xiaolin-shot-design.md`（文案到镜头设计法：先搭 3–5 块板，再让每句话在板上改一个东西）；正向标准见 `references/xiaolin-visual-spec.md`（小Lin 逐帧拆解），做分镜前必读**；**稿子怎么写（钩子三件事、一问一答骨架、口语句子规则、字幕断句）、实拍按什么顺序找、进度板/术语标签/对比板/卡通角色怎么跨整片来回用，见 `references/xiaolin-script-and-boards.md`，写稿和搭板前必读**：图形只压在压暗实拍／照片／国旗／主播上、同一话题只用一个容器、全片一个主色、章节徽章常驻。只有卡片环绕、满屏飞卡这种纯炫技动效每片 ≤1 处。素材从哪来、怎么拿、怎么上画面见 `references/material-sourcing.md`，开工前必读；画面选型照 `references/visual-mapping.md`。
 **竖屏（1080×1920）默认用小Lin版式**：上面画面、下面大黑带放字幕，两者之间放「分割线名牌」（金线 + 深色玻璃胶囊里写作者名，常驻全片），规格见 `references/packaging.md` §5.12，积木 `NamePlate`。时长按 1 分钟写，最长 1 分半（video-asset-prep principles §33）。
 用户点名要「宣传片 / 纯动效」时才换成卡片动效路线（`references/promo-and-hosted-pipeline.md`）。
 
@@ -39,6 +39,7 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 | S6 镜头表 | 全部镜头时间从词级对齐表推出（句首 −6 帧为切点），不手填帧号 | Claude | `timeline.ts` 单一事实来源 |
 | S6.5 素材 | 选型单每行填「素材来源」，按 material-sourcing.md 优先级去截图、录屏、取官方图标；云端访问不到的站点经用户 Mac 的 Remote Control 用已登录 Chrome 截 | Claude | `src/` 素材 + 来源登记；真实素材约占非主播时长一半，其余是压在真实画面上的图形 |
 | S6.6 积木选型 | 镜头表每一行先写「这句的意图」（钩子 / 新词 / 证据 / 数字 / 列举 / 时间推进 / 转场 / 底），再到积木库 `BLOCK_PICKER.md` 按意图查首选 / 备选，填进选型单：意图 → 积木 → 为什么；表里有合适的却要自己画，必须写为什么不用。整片对一遍片型默认组合和每种动效的上限（纯炫技卡片动效 ≤1、满屏大字 ≤2、punch ≤2 次 / 分；小Lin 式数据图形不限次） | Claude | 选型单「积木」列无空行；自画镜头都有理由 |
+| **S6.7 渲染前闸门（硬性，每支片都过）** | 渲染整片之前先交用户两样东西，他点头才渲。① **逐镜规范对照表**：每一镜一行，写时间、镜头类型、观众看到什么、**用的是哪份规范的哪一条**（xiaolin-shot-design §几、决策规则 A–F、BLOCK_PICKER 哪一格、visual-spec §几）。写不出依据的镜头就是在凭感觉凑，要回去按规范重新设计，不许交。② **每镜一张分镜静帧**（全部用已校准组件搭出来，不是示意图），另附 3–4 张和她同类镜头的并排图。用户按镜号提意见，只改被点名的镜头，改完重出静帧再交，直到他说行。镜头表里把依据写成字段（例 `rule`），对照表从代码导出，保证表和片子是同一份 | Claude 出、用户认 | 对照表 + 分镜静帧 + 并排图；**没过这道闸不许渲染整片** |
 | S7 动效 | 每句一个镜头、一台相机、一个焦点；所有打字都用打字机动效并登记 `typing.ts`；音效按 `references/sfx-guide.md` 的「场景 → 音效」对照表选：先写画面事件，再查表用首选，选型单每个音效一行（时间 / 画面事件 / 音效 / 为什么）；表里没有的事件，先库、再 Freesound CC0、最后才合成 | Claude | 见 ae-motion-craft；音效平均 ≤ 1 个 / 2 秒，重音 2–4 次，每个音效都对得上一个画面动作 |
 | S8 渲染 | 分段 + 看门狗：5 分钟无新帧即杀进程重试 ≤3 次；每段起止时间写日志 | Claude | 分段 mp4 → 拼接 → 混音 |
 | S9 自检 | 见第 3 节清单；对着真实文件时间戳和日志核对，不凭印象说「快好了」 | Claude | 自检表 |
@@ -68,9 +69,11 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 6. 用户一句具体反馈，只重做受影响的镜头，不整片重来。
 7. 能截到真东西就不许自己画假的界面、假聊天、假进度条。
 8. 交付后不重复汇报过程，给：位置、改了什么、已知瑕疵、封面、一句话文案。
+9. **沉淀了就必须照着用**（第十二支 v3 被评「一股子 PPT 味、没用上学到的东西、自己凑活」，v4 照方法重做后得 83 分）：动手前重读 xiaolin-shot-design、决策规则、visual-spec、polish-process 和 BLOCK_PICKER；画面只用已校准组件（`src/motion/lin/`、校准库 TopicTitle），不现场发明卡片和材质；过不了 S6.7 闸门不渲染。
+10. 细节以她原帧为准：做角标、章节字、叠底这类元素前，先把她那一帧原画质放大逐层拆，再动手。例：角标照「劳动总量谬误」做竖排楷体加竖排英文；卡片叠底用抠干净的官方 logo 大水印，斜放、被卡边裁掉，不带方底；章节问句用校准库的金属斜切字。
 
 ## 5. 相关
 - 备料（数字人 / 声音 / 积木 / 固定框架）：`../video-asset-prep/SKILL.md`
-- 本 skill 的细节在 `references/`：开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-shot-design 文案到镜头设计法**、**xiaolin-visual-spec 正向视觉规范**、**xiaolin-polish-process 七遍打磨与验收**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
+- 本 skill 的细节在 `references/`：开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-shot-design 文案到镜头设计法**、**xiaolin-visual-spec 正向视觉规范**、**xiaolin-polish-process 七遍打磨与验收**、**xiaolin-script-and-boards 文案规律、素材源顺序与板贯穿整片**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
 - `references/legacy-combo-style-SKILL.md` 是拆分前的旧总览，仅供查阅，其中文件路径以现在的目录为准。
 - 脚本：`scripts/`、`../../pipeline-scripts/`；完整方法论：`../../方法论-制作篇.md`
