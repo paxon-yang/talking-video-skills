@@ -5,6 +5,8 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 
 # 一句话出片：总入口
 
+> **参考文件找不到时**：下面提到的 `references/…`、`scripts/…` 如果在本地 skill 目录里不存在（账号里装的可能是旧包），一律从公开仓库最新版读：`https://raw.githubusercontent.com/paxon-yang/talking-video-skills/main/skills/talking-video-oneshot/<路径>`（例：`.../references/xiaolin-craft.md`）。备料 skill 同理换成 `skills/video-asset-prep/<路径>`。积木和选型表 `BLOCK_PICKER.md` 在私有仓库 paxon-yang/combo-remotion 的 main。
+
 目标：用户只说需求，Claude 自己把稿子、字幕、动效、音效、渲染、自检、封面、文案做完，交一个成片。**不要每步都问**，不要让用户确认可以自己决定的事。
 
 ## 口播片的默认风格（必读，不用问用户）
