@@ -12,6 +12,13 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 **竖屏（1080×1920）默认用小Lin版式**：上面画面、下面大黑带放字幕，两者之间放「分割线名牌」（金线 + 深色玻璃胶囊里写作者名，常驻全片），规格见 `references/packaging.md` §5.12，积木 `NamePlate`。时长按 1 分钟写，最长 1 分半（video-asset-prep principles §33）。
 用户点名要「宣传片 / 纯动效」时才换成卡片动效路线（`references/promo-and-hosted-pipeline.md`）。
 
+## 做出镜口播片：先按这个顺序读（2026-12-06 收尾，最新方法都在这里）
+1. `references/xiaolin-craft.md`：**精致丝滑总纲，先读，冲突时以它为准**。第 2 节一支片的五道闸、第 2b 节每一镜的五步（亮点 → 逐帧运动 → 底会动 → 缺素材就生成 → 量原帧并排自查）、第 10 节审美红线。
+2. `references/xiaolin-expressions.md`：按「这句话在干什么」查她的 110 种表达方式（怎么演、亮点、素材、积木、原片秒数），S6.4 用。
+3. `references/gen-recipes.md`：表达方式要的素材怎么生成（可灵 / Qwen 提示词、价钱、抠像）。
+4. combo-remotion `BLOCK_PICKER.md`：按意图选积木，小Lin 系列在 §13–§23（`src/motion/lin/`，98 块）；有合适积木却自己画，要写理由。
+5. 其余细节（镜头设计、稿子与板、原帧数值、七遍打磨、检查表）按总纲第 13 节的索引查。
+
 ## 先查备料（开工前 30 秒）
 对照 `../video-asset-prep/SKILL.md` 的备料清单：数字人（出镜版才需要）、声音、积木库、固定框架。**缺哪项就转去备哪项，不要硬做**；纯动效版不需要数字人。备料齐了，下面全部自动推进。
 
@@ -72,9 +79,10 @@ description: 一句话需求 → 口播 / 动效讲解视频成片（含配音�
 8. 交付后不重复汇报过程，给：位置、改了什么、已知瑕疵、封面、一句话文案。
 9. **沉淀了就必须照着用**（第十二支 v3 被评「一股子 PPT 味、没用上学到的东西、自己凑活」，v4 照方法重做后得 83 分）：动手前重读 xiaolin-shot-design、决策规则、visual-spec、polish-process 和 BLOCK_PICKER；画面只用已校准组件（`src/motion/lin/`、校准库 TopicTitle），不现场发明卡片和材质；过不了 S6.7 闸门不渲染。
 10. 细节以她原帧为准：做角标、章节字、叠底这类元素前，先把她那一帧原画质放大逐层拆，再动手。例：角标照「劳动总量谬误」做竖排楷体加竖排英文；卡片叠底用抠干净的官方 logo 大水印，斜放、被卡边裁掉，不带方底；章节问句用校准库的金属斜切字。
+11. **每一镜先说亮点再动手**（2026-12-06 收尾，11 批积木里被否 6 次换来的）：亮点在素材的动作和剪辑上，不在卡片上；逐帧量她的运动写成时间表；底要会动、叠加物跟轨迹走；亮点要的素材没有就按 gen-recipes 生成；卡片照她原帧量宽高比（要高）；做完出左她右我并排自查。细则见 xiaolin-craft §2b。
 
 ## 5. 相关
 - 备料（数字人 / 声音 / 积木 / 固定框架）：`../video-asset-prep/SKILL.md`
-- 本 skill 的细节在 `references/`：开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-expressions 表达方式手册：这句话怎么演、要什么素材**、**gen-recipes 素材生成配方（可灵 / Qwen 提示词、价钱、抠像）**、**xiaolin-shot-design 文案到镜头设计法**、**xiaolin-visual-spec 正向视觉规范**、**xiaolin-polish-process 七遍打磨与验收**、**xiaolin-script-and-boards 文案规律、素材源顺序与板贯穿整片**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
+- 本 skill 的细节在 `references/`：**xiaolin-craft 精致丝滑总纲（出镜口播片先读）**、开工单（kickoff-sheet，每支片动手前先填）、稿子与钩子（hooks-and-copy、thinking、templates）、默认风格与素材采集（material-sourcing）、分镜与画面（**xiaolin-expressions 表达方式手册：这句话怎么演、要什么素材**、**gen-recipes 素材生成配方（可灵 / Qwen 提示词、价钱、抠像）**、**xiaolin-shot-design 文案到镜头设计法**、**xiaolin-visual-spec 正向视觉规范**、**xiaolin-polish-process 七遍打磨与验收**、**xiaolin-script-and-boards 文案规律、素材源顺序与板贯穿整片**、visual-mapping、motion-and-camera、packaging）、字幕对齐（subtitle-sync）、舒适度规律（comfort-rules）、全流程手册（production-playbook）、口播融合（hosted-video-fusion）、渲染与管线（remotion-pipeline、promo-and-hosted-pipeline）、音效（**sfx-guide：什么时候用哪个音效，选音先看它**；motion-polish-and-sfx：音效管线与合成音）、协作（collaboration）、中英文版（english）、封面素材（gemini-asset-prompts）。
 - `references/legacy-combo-style-SKILL.md` 是拆分前的旧总览，仅供查阅，其中文件路径以现在的目录为准。
 - 脚本：`scripts/`、`../../pipeline-scripts/`；完整方法论：`../../方法论-制作篇.md`
