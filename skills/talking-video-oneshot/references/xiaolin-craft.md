@@ -61,7 +61,7 @@ v3 被评「一股子 PPT 味、没用上学到的东西、自己凑活」，v4 
 
 还有三条：
 - 梗必须用现成的梗原画面配它固定的台词，不能拿实拍配字自己造（目前暂停使用）。
-- 她很多「表达方式」本来就是靠视频生成模型做的（追光、穿云、产品飞出），先查 `xiaolin-expressions.md` 标了 🎥 的条目，按配方生成，不要硬用代码模拟。
+- 她很多「表达方式」本来就是靠真实拍摄或视频生成做的（追光、穿云、产品飞出、手里换物），先看 `xiaolin-expressions.md` 那一条的「素材配方」列，按 R 号生成，不要硬用代码模拟。
 - 电光、漏光这类要过曝感的效果用 canvas + `globalCompositeOperation='lighter'` 叠加；canvas 里画中文先 `delayRender` 等 `document.fonts.load`。
 
 ---
